@@ -139,7 +139,7 @@
       if (!res.ok) throw new Error('HTTP ' + res.status);
     } catch (e) {
       if (!proxy) throw e;
-      var pr = await fetch('/api/proxy', {
+      var pr = await fetch(window.VaaniProxyPath(), {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ url: url, method: 'GET', headers: headers }),
@@ -191,6 +191,12 @@
     list.push(EXTRA_CATS.image);
     return list;
   }
+
+  /* proxy path page ke saath-saath (root par /api/proxy, /vaani par /vaani/api/proxy) */
+  window.VaaniProxyPath = function () {
+    var dir = location.pathname.replace(/[^/]*$/, '');
+    return dir + 'api/proxy';
+  };
 
   window.VaaniCatalog = {
     categories: allCategories,

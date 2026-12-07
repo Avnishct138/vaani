@@ -203,7 +203,7 @@
       return direct;
     } catch (e) {
       if (e instanceof TypeError) {
-        var res = await fetch('/api/proxy', {
+        var res = await fetch(window.VaaniProxyPath(), {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify({
