@@ -1,0 +1,15 @@
+{
+  "name": "vaani",
+  "version": "1.0.0",
+  "private": true,
+  "description": "वाणी — Google sign-in वाला टेक्स्ट-चैट और चित्र-निर्माण स्टूडियो (अपनी API कुंजी, अपनी विंडो में)।",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy --keep-vars",
+    "check": "node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

@@ -1,0 +1,19 @@
+# ─────────────────────────────────────────────────────────────────────────
+#  वाणी — standalone chat + image studio (Cloudflare Worker)
+# ─────────────────────────────────────────────────────────────────────────
+name = "vaani"
+main = "src/worker.js"
+compatibility_date = "2026-12-07"
+account_id = "025e2ea3d7af9e91d215fcb435ce2392"
+
+[assets]
+directory = "public"
+binding = "ASSETS"
+html_handling = "auto-trailing-slash"
+not_found_handling = "none"
+# The proxy must run before the static assets.
+run_worker_first = ["/api/*"]
+
+[vars]
+# The proxy only forwards to these hosts.
+PROXY_ALLOWLIST = "api.openai.com,api.xkiro.com,integrate.api.nvidia.com,generativelanguage.googleapis.com,api.anthropic.com"
